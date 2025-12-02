@@ -1,0 +1,87 @@
+/* src/styles/sidebar.css */
+.sidebar {
+  width: 280px;
+  background: var(--sidebar-bg);
+  padding: 18px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  overflow-y: auto;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* dark override */
+[data-theme="dark"] .sidebar,
+.dark .sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* search */
+.sidebar-top {
+  margin-bottom: 12px;
+}
+.sidebar-search {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: transparent;
+  font-size: 14px;
+  color: var(--text);
+}
+[data-theme="dark"] .sidebar-search,
+.dark .sidebar-search {
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* list */
+.sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+.sidebar-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.08s;
+}
+.sidebar-item:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+.sidebar-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.12),
+    rgba(37, 99, 235, 0.08)
+  );
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.sidebar-item-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+/* Remove horizontal scrollbar completely */
+.sidebar {
+  overflow-y: auto; /* allow vertical scroll */
+  overflow-x: hidden; /* remove horizontal scrollbar */
+}
+
+/* Prevent child items from causing horizontal overflow */
+.sidebar *,
+.sidebar *::before,
+.sidebar *::after {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar visually but keep scroll working (optional) */
+.sidebar {
+  scrollbar-width: none; /* Firefox */
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}

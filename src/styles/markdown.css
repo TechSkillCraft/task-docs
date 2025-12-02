@@ -1,0 +1,167 @@
+/* ===================== General ===================== */
+.markdown-wrap {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.markdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.markdown-filename {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.markdown-actions button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #4a60e8;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.markdown-actions button:hover {
+  background: #3b4fcc;
+}
+
+/* ===================== Code Block ===================== */
+.code-block {
+  position: relative;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+  overflow-x: auto;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Light theme */
+.code-block.light {
+  background: #fff7e6; /* creamy background */
+  color: #111;
+}
+
+/* Dark theme */
+.code-block.dark {
+  background: #2f2f2f; /* light grey / darkish */
+  color: #e0e0e0;
+}
+
+/* Pre inside code block inherits background and text color */
+.code-block pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: inherit !important; /* override highlight.js */
+  color: inherit !important; /* override highlight.js */
+  padding: 0; /* padding handled by .code-block */
+}
+
+/* Code inside pre also inherits */
+.code-block code {
+  background: transparent !important;
+  color: inherit !important;
+  font-family: monospace;
+}
+
+/* ===================== Copy Button ===================== */
+.copy-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280; /* default gray */
+  transition: color 0.2s;
+}
+
+.copy-code-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Tooltip */
+.copy-code-btn .copy-tooltip {
+  position: absolute;
+  bottom: -22px; /* below icon */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.copy-code-btn:hover .copy-tooltip {
+  opacity: 1;
+}
+
+/* Theme-based copy icon colors */
+.code-block.light .copy-code-btn {
+  color: #6b7280; /* gray for light theme */
+}
+
+.code-block.dark .copy-code-btn {
+  color: #e0e0e0; /* light color for dark theme */
+}
+
+/* ===================== Copy Toast ===================== */
+.copy-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #16a34a;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  animation: fadeout 1.2s forwards;
+}
+
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ===================== Images ===================== */
+.markdown-body img {
+  width: 40%;
+  max-width: 760px;
+  height: auto;
+  display: block;
+  margin: 18px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+/* ===================== Inline Code ===================== */
+.markdown-body code {
+  background: #f3f3f3;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* Optional: pre element inside code block */
+.code-block pre {
+  background: transparent;
+  padding: 0;
+}
