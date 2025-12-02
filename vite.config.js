@@ -3,5 +3,5 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/task-docs/", // <-- Your repo name here
+  base: "/task-docs/", // 👈 IMPORTANT for GitHub Pages
 });
